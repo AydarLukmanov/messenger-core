@@ -1,0 +1,11 @@
+/* @mention picker in the new-task form (MentionContacts.tsx) */
+.mc-wrap{position:relative}
+.mc-pop{position:absolute;top:100%;left:0;z-index:40;width:min(380px,calc(100vw - 24px));background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 28px #0006;padding:4px;margin-top:4px;max-height:50vh;overflow-y:auto}
+.mc-search{display:block;width:100%;box-sizing:border-box;font:inherit;color:var(--text);background:var(--input);border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin-bottom:4px;outline:none}
+.mc-search:focus{border-color:var(--accent)}
+.mc-item{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:6px;cursor:pointer}
+.mc-item.on{background:var(--sel)}
+.mc-av{width:24px;height:24px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff;font-weight:600}
+.mc-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mc-detail{color:var(--muted);font-size:12px;white-space:nowrap;max-width:45%;overflow:hidden;text-overflow:ellipsis}
+.mc-note{color:var(--muted);padding:6px 8px;font-size:13px}

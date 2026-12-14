@@ -1,0 +1,25 @@
+/* Chat list power features: filter chips (ChatFilters.tsx), message search results (SearchResults.tsx),
+   row extras (ChatRowExtras.tsx): typing, drafts, mentions, online. */
+.cf{display:flex;gap:6px;padding:6px 10px 6px;overflow-x:auto;scrollbar-width:none;flex-shrink:0;position:sticky;top:0;z-index:2;background:var(--panel);border-bottom:1px solid var(--line)}
+.cf::-webkit-scrollbar{display:none}
+.cf-chip{flex-shrink:0;display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:3px 10px;border-radius:999px;background:var(--btn);color:var(--muted);border:1px solid transparent;white-space:nowrap;line-height:1.5}
+.cf-chip:hover{color:var(--text)}
+.cf-chip.on{background:var(--sel);color:var(--text);border-color:var(--accent)}
+.cf-chip.cf-unread{margin-left:auto}
+.cf-n{font-size:10px;background:var(--accent);color:#fff;border-radius:999px;padding:0 5px;font-variant-numeric:tabular-nums}
+
+.sr{display:flex;flex-direction:column;border-top:1px solid var(--line);flex-shrink:0}
+.sr-head{display:flex;align-items:center;gap:8px;padding:8px 12px 4px;font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.sr-ct{font-weight:400;font-variant-numeric:tabular-nums}
+.sr-all{margin-left:auto;font-size:11px;padding:2px 8px;text-transform:none;letter-spacing:0;font-weight:400}
+.sr-note{padding:10px 12px;font-size:13px;color:var(--muted)}
+.sr-err{color:var(--danger)}
+.sr-more{margin:6px 12px 12px;font-size:13px}
+.sr-hit{flex-shrink:0}
+.sr-snip b{font-weight:600;color:var(--text2,var(--text))}
+.sr-snip mark{background:#f5c51840;color:inherit;border-radius:2px;padding:0 1px}
+
+.cl-typing{color:var(--accent)!important;font-style:italic}
+.cl-draft{color:var(--danger);font-weight:500}
+.cl-at{background:var(--accent);color:#fff;border-radius:50%;width:18px;height:18px;display:inline-grid;place-items:center;font-size:11px;font-weight:700;flex-shrink:0;margin-left:4px}
+.cl-online{position:absolute;left:-1px;bottom:0;width:12px;height:12px;border-radius:50%;background:#2ecc71;border:2px solid var(--panel)}.sup-star{margin-right:4px;font-weight:400}.sup-star.paid{color:#e0a800}.sup-star.trial{color:var(--accent)}

@@ -1,0 +1,4 @@
+/* notification / install switches at the bottom of the left panel (NotifySettings.tsx) */
+.ntf{display:flex;flex-direction:column;gap:1px}
+.nv-bottom .ntf button.nv.sub{padding-left:26px;font-size:.92em}
+.nv-bottom .ntf button.nv[aria-disabled=true]{opacity:.55}

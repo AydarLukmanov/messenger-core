@@ -1,0 +1,39 @@
+/* Outgoing (Outgoing.tsx): agent-written messages waiting for approval. Builds on .meds-* (meds.css). */
+.outgoing h1{display:flex;align-items:center;gap:10px}
+.og-count{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--accent);color:#fff}
+.og-empty{padding:14px 16px;border:1px dashed var(--line);border-radius:12px;color:var(--text2);line-height:1.5}
+.og-empty p{margin:0}
+.og-empty code{font-size:12.5px;padding:1px 5px;border-radius:5px;background:var(--bg)}
+.og-card{display:grid;gap:10px}
+.og-card.failed{border-color:var(--danger)}
+.og-head{display:flex;align-items:center;gap:10px;min-width:0}
+.og-chat{display:flex;align-items:center;gap:6px;min-width:0;border:0;background:none;padding:2px 4px;margin-left:-4px;border-radius:6px;color:var(--text);text-align:left}
+.og-chat:hover{background:var(--hover)}
+.og-chat strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.og-to{color:var(--muted)}
+.og-when,.og-st{margin-left:auto;flex-shrink:0;font-size:12px;color:var(--muted)}
+.meds-card p.og-note{margin:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--text2);font-style:italic}
+.og-reply{margin:0;padding:6px 10px;border-left:3px solid var(--accent);background:var(--bg);border-radius:0 8px 8px 0;font-size:13px;color:var(--text2);overflow-wrap:anywhere}
+.og-reply span{display:block;font-weight:600;color:var(--text)}
+textarea.og-text{width:100%;box-sizing:border-box;min-height:70px;resize:vertical;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:inherit;line-height:1.45}
+textarea.og-text:focus{outline:2px solid color-mix(in srgb,var(--accent) 50%,transparent);border-color:var(--accent)}
+.meds-card p.og-text{margin:0;white-space:pre-wrap;color:var(--text2)}
+.og-text.small{font-size:13px;max-height:6.5em;overflow:hidden}
+.og-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.og-send{font-weight:600;padding:6px 20px;background:var(--accent);border-color:var(--accent);color:#fff}
+.og-send:hover:not(:disabled){filter:brightness(1.08)}
+.og-discard{color:var(--danger)}
+.og-hist{margin:12px 0 0;font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.og-done{opacity:.8}
+.og-done.discarded .og-text{text-decoration:line-through}
+@media (max-width:760px){.og-actions button{min-height:44px}}
+.og-done .og-head{flex-wrap:wrap}
+.og-file{justify-self:start;max-width:100%}
+.og-pic img{display:block;max-width:min(100%,420px);max-height:360px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
+.og-pic.small img{max-width:160px;max-height:120px}
+.og-doc{display:inline-flex;gap:8px;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);text-decoration:none;overflow-wrap:anywhere}
+.og-doc span{color:var(--muted);font-size:12px;white-space:nowrap}
+
+/* a new email (msg send --email): its subject above the text */
+.og-subject { margin: 0 0 6px; }
+.og-subject.small { font-size: 0.9em; opacity: 0.85; }

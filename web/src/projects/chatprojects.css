@@ -1,0 +1,45 @@
+/* Chat projects page in Settings (ChatProjects.tsx): chats with their project chips, and the by-project overview. */
+.cp-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px 0}
+.cp-proj .cp-sub{margin-left:8px}
+.cp-error{margin:0;color:var(--danger)}
+.cp-sub{font-size:12px;font-weight:400;color:var(--muted)}
+.cp-seg{display:flex;gap:2px;padding:2px;border-radius:8px;background:var(--btn)}
+.cp-seg button{border:0;background:none;padding:4px 10px;border-radius:6px;color:var(--text2)}
+.cp-seg button.on{background:var(--panel);color:var(--text)}
+.cp-content{display:grid;gap:10px;padding:12px 18px}
+.cp-help{margin:0;color:var(--muted);font-size:13px}
+.cp-tools{display:flex;gap:8px}
+.cp-tools input{flex:1;min-width:0}
+.cp-empty,.cp-unused{margin:0;color:var(--muted);font-size:13px}
+.cp-list{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.cp-row{padding:10px 14px;border-top:1px solid var(--line)}
+.cp-row:first-child{border-top:0}
+.cp-head{display:flex;align-items:baseline;gap:8px}
+.cp-chat{display:inline-flex;align-items:baseline;gap:8px;min-width:0;padding:0;border:0;background:none;color:var(--text);text-align:left;cursor:pointer}
+.cp-chat strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cp-chat:hover strong{text-decoration:underline}
+.cp-when{margin-left:auto;flex-shrink:0;font-size:12px;color:var(--faint)}
+.cp-chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px}
+.cp-chip{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;background:var(--btn);color:var(--text);font-size:13px;cursor:pointer}
+.cp-chip:hover{background:var(--btn-hover)}
+.cp-chip.on{border-color:var(--accent)}
+.cp-chip.o-main{border-color:color-mix(in srgb,var(--accent) 60%,var(--line));background:color-mix(in srgb,var(--accent) 18%,var(--btn))}
+.cp-chip.o-rarely{opacity:.75}
+.cp-often{font-size:11px;color:var(--muted)}
+.cp-hasnote{font-size:11px;color:var(--faint)}
+#settings .cp-add{padding:2px 6px;font-size:13px;border-radius:999px;color:var(--muted);background:none;border:1px dashed var(--line)}
+.cp-edit{display:grid;gap:6px;margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--bg)}
+.cp-edit-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.cp-edit-row strong{margin-right:auto}
+.cp-edit textarea{width:100%;box-sizing:border-box;resize:vertical;font:inherit}
+.cp-remove{color:var(--danger)}
+.cp-more{justify-self:center}
+.cp-proj h2{display:flex;align-items:baseline}
+.cp-projname{padding:0;border:0;background:none;font:inherit;font-weight:650;color:var(--text);cursor:pointer}
+.cp-projname:hover{text-decoration:underline}
+.meds-card p.cp-about{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0 0 6px;font-size:13px;color:var(--muted)}
+.cp-plist{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.cp-plist li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
+.cp-plist .cp-often{padding:0 6px;border-radius:999px;background:var(--chip)}
+.cp-plist .cp-often.o-main{color:var(--accent)}
+.cp-note{flex-basis:100%;padding-left:12px;font-size:13px;color:var(--text2)}

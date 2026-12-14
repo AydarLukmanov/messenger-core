@@ -1,0 +1,31 @@
+/* the shared UI kit (web/src/ui): dialogs, confirms, menus, toasts, icon buttons */
+.ui-ov{position:fixed;inset:0;z-index:80;background:#000a;display:flex;align-items:center;justify-content:center;padding:12px}
+.ui-dlg{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 40px #0009;width:min(400px,100%);max-height:min(85vh,640px);display:flex;flex-direction:column;outline:none}
+.ui-dlg.wide{width:min(520px,100%)}
+.ui-dlg-head{display:flex;align-items:center;gap:8px;padding:14px 12px 4px 18px}
+.ui-dlg-head h3{margin:0;flex:1;font-size:16px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.ui-dlg-body{padding:6px 18px 16px;display:flex;flex-direction:column;gap:12px;overflow-y:auto}
+.ui-text{margin:0;color:var(--muted);white-space:pre-line;overflow-wrap:anywhere}
+.ui-form{display:flex;flex-direction:column;gap:12px}
+.ui-form input{width:100%}
+.ui-err{margin:-4px 0 0;color:var(--danger);font-size:12px}
+.ui-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:4px}
+button.ui-danger{background:var(--danger);border-color:var(--danger);color:#fff}
+button.ui-danger:hover{background:color-mix(in srgb,var(--danger) 85%,#000)}
+button.primary:disabled,button.ui-danger:disabled{opacity:.5;cursor:default}
+.ui-danger-text{color:var(--danger)!important}
+.ui-ib{border:0;background:none;padding:4px 8px;border-radius:8px;color:var(--muted);line-height:1;font-size:15px}
+.ui-ib:hover{background:var(--btn-hover);color:var(--text)}
+.ui-ib:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.ui-menu{position:fixed;z-index:30;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 30px #0008;padding:6px;display:flex;flex-direction:column;gap:2px;min-width:200px;max-width:312px}
+.ui-menu .it{border:0;background:none;text-align:left;padding:7px 10px;border-radius:8px;color:inherit;font:inherit;cursor:pointer}
+.ui-menu .it:hover,.ui-menu .it:focus-visible,#ctx .it:focus-visible{background:var(--btn-hover);outline:none}
+.ui-menu .it:disabled{opacity:.5;cursor:default}
+#toast.ui-toast{display:none;align-items:center;gap:12px;z-index:90;background:var(--panel);border-color:var(--line);box-shadow:0 6px 24px #0006;max-width:min(560px,calc(100vw - 24px))}
+#toast.ui-toast.show{display:flex}
+#toast.ui-toast.error{background:var(--toast-bg);border-color:var(--toast-line)}
+.ui-toast-msg{overflow-wrap:anywhere}
+.ui-toast-act{border:0;background:none;padding:2px 4px;color:var(--link);font-weight:600;white-space:nowrap;flex-shrink:0}
+.ui-toast-act:hover{background:none;color:var(--link-hover);text-decoration:underline}
+@media (pointer:coarse){.ui-menu .it{min-height:44px;padding:11px 12px}.ui-menu{max-width:calc(100vw - 16px)}.ui-actions button{min-height:44px;padding:10px 16px}.ui-ib{min-width:40px;min-height:40px}}
+@media (max-width:760px){.ui-ov{align-items:flex-end;padding:0 0 env(safe-area-inset-bottom)}.ui-dlg,.ui-dlg.wide{width:100%;border-radius:14px 14px 0 0;max-height:calc(var(--vvh,100dvh) - 24px)}}

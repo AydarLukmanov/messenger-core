@@ -1,0 +1,46 @@
+/* Visual QA pass (2026-11-24): small alignment / overflow fixes across views, found with headless screenshots.
+   Loaded after the component CSS that comes with main.tsx; selectors are a bit more specific so lazy-loaded CSS doesn't undo them. */
+
+/* chat list: account tag and mute/pin icons sit together next to the time instead of floating in the middle,
+   and the tag keeps its text ("@alice") instead of shrinking to "@…" when the name is long */
+#chats .chat .row>.name{margin-right:auto}
+#chats .chat .row>.acct{flex-shrink:0;max-width:90px}
+
+/* chat header (desktop): a long chat name / account line stays on one line with an ellipsis
+   instead of wrapping to two lines and pushing Gmail's "3 emails · Expand all" under the buttons */
+@media (min-width:761px){
+  #main #head>.ci-open{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:60px;flex:0 1 auto}
+  #main #head>.sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 3 auto}
+  #main #head>.em-headx{flex:0 0 auto}
+}
+
+@media (max-width:1100px){#main #head>.em-headx .em-count{display:none}}
+
+/* Activity: the time in a "Recent" chip doesn't wrap to a second line */
+#places .pl .pt{white-space:nowrap;flex-shrink:0}
+
+/* Drive: row separators as light as every other list (were 40% black) */
+#drive .drow{border-bottom-color:var(--line)}
+
+/* chat list search: "No chats named …" no longer takes the whole list height above the Messages results */
+#chats .nl-empty.nl-q{margin:0 auto;padding:18px 20px 12px}
+
+/* Select bar: the count stays readable on a phone ("2" rather than "2…"); the word "selected" goes first */
+.ma-bar .n b{font-weight:600;color:var(--text)}
+@media (max-width:760px){
+  .ma-bar{gap:6px;padding:8px 10px}
+  .ma-bar .n{flex:1 0 auto}
+  .ma-bar .ma-selw{display:none}
+  .ma-bar button:not(.x){padding:6px 10px}
+}
+
+/* Header tabs: in a narrow chat-list column the tabs shrink (and ellipsize) instead of pushing ⤳ and ✎ over the next pane */
+#views{min-width:0}
+#views .tab{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#views #jumpbtn,#views #newchat,#views #menu{flex-shrink:0}
+#views #jumpbtn{margin-left:auto}
+/* on a computer the left panel already lists Meds and Usage: the header keeps the three message views, unclipped */
+@media (min-width:761px){#views .t-meds:not(.on),#views .t-usage:not(.on){display:none}}
+
+/* Keyboard shortcuts (?): room for "↑↓ Home End" on one line */
+@media (min-width:761px){#jump .jk .keys{flex-basis:150px}}

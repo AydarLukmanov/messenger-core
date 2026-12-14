@@ -1,0 +1,26 @@
+.tl-badge{border:0;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent);border-radius:6px;padding:0 5px;margin-right:6px;font-size:11px;line-height:16px;cursor:pointer}
+.tl-badge:hover{background:color-mix(in srgb,var(--accent) 28%,transparent)}
+.tl-linked{display:flex;flex-direction:column;gap:2px}
+.tl-row{display:flex;align-items:center;gap:6px;min-width:0}
+.tl-row .slink{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+.tl-x{border:0;background:none;color:var(--muted);padding:2px 6px;cursor:pointer}
+.tl-x:hover{color:var(--danger)}
+.tl-id{color:var(--muted);font-size:12px;min-width:30px;font-variant-numeric:tabular-nums}
+/* scrolls whatever opens inside (launch settings, model picker); .ma-body's overflow:hidden must not win whichever css loads last */
+.ma-dlg:has(.aa-body){max-height:min(92dvh,760px)}
+.ma-body.aa-body{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:0}
+.aa-body>*{flex-shrink:0}
+.aa-chats{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.aa-chip{display:inline-flex;align-items:center;gap:6px;background:var(--chip);border-radius:999px;padding:2px 2px 2px 3px;font-size:13px;max-width:100%}
+.aa-chip .ma-net{width:18px;height:18px;font-size:10px}
+.aa-add{font-size:13px;padding:3px 10px;border-radius:999px}
+.aa-find{display:flex;flex-direction:column;gap:2px}
+.aa-msg{display:flex;flex-direction:column;gap:4px;font-size:13px}
+.aa-msg textarea{width:100%;box-sizing:border-box;resize:vertical}
+.aa-settings summary{cursor:pointer;color:var(--muted);font-size:13px;margin-bottom:8px}
+.ma-foot.aa-foot{position:sticky;bottom:0;z-index:1;background:var(--panel);padding:6px 0 10px;margin-top:auto}
+.aa-msg .pj-dict-row{display:flex;gap:6px;align-items:flex-start}
+.aa-msg .pj-dict-row textarea{flex:1;min-width:0}
+.at-new{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line,var(--border));padding-top:8px;font-size:13px}
+.at-row{display:flex;gap:8px;align-items:center}
+.at-row select{flex:1;min-width:0}

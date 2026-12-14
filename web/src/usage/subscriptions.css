@@ -1,0 +1,16 @@
+.subscription-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 4px 12px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.subscription-links a {
+  display: block;
+  min-height: 44px;
+  padding: 8px 4px;
+  text-decoration: none;
+}
+.subscription-links a:hover strong, .subscription-links a:focus-visible strong { text-decoration: underline; }
+.subscription-links small { display: block; color: var(--text2); margin-top: 3px; }

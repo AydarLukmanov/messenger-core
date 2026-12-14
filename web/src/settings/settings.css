@@ -1,0 +1,63 @@
+/* Settings dialog (Settings.tsx) and the preferences it applies (prefs.ts) */
+#settings{position:fixed;inset:0;z-index:60;background:#0006;display:flex;justify-content:center;align-items:flex-start;padding-top:8vh}
+#settings .st-box{width:min(560px,94vw);max-height:84vh;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 40px #0008;overflow:hidden;outline:none}
+#settings .st-box.st-wide{width:min(760px,94vw);height:84vh} /* a page inside Settings: steady size while filtering */
+#settings .st-back{font-size:22px;padding:2px 12px 4px 4px;margin-left:-8px}
+#settings .st-top{display:flex;align-items:center;padding:12px 8px 12px 18px;border-bottom:1px solid var(--line)}
+#settings h3{margin:0;flex:1;font-size:16px}
+#settings .st-x{border:0;background:none;color:var(--muted);font-size:15px;padding:6px 10px;line-height:1}
+#settings .st-x:hover{color:var(--text)}
+#settings .st-body{overflow-y:auto;padding:4px 0 12px}
+#settings section{padding:6px 0;border-bottom:1px solid var(--line)}
+#settings section:last-child{border-bottom:0}
+#settings h4{margin:6px 18px 2px;font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+#settings .st-row{display:flex;align-items:center;gap:12px;padding:8px 18px;min-height:30px}
+#settings .st-lb{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+#settings .st-lb b{font-weight:500;font-size:14px}
+#settings .st-lb small{color:var(--muted);font-size:12px;line-height:1.35;overflow-wrap:anywhere}
+#settings .st-ctl{flex-shrink:0;display:flex;align-items:center;gap:6px}
+#settings .st-check{cursor:pointer}
+#settings .st-check:hover{background:var(--hover)}
+#settings .st-check input{width:18px;height:18px;margin:0;accent-color:var(--accent);cursor:pointer;flex-shrink:0}
+#settings .st-check.off{cursor:not-allowed;opacity:.55}
+#settings .st-check.off:hover{background:none}
+#settings .st-seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;flex-wrap:wrap}
+#settings .st-seg button{border:0;border-radius:0;background:none;padding:5px 10px;font-size:13px;color:var(--muted)}
+#settings .st-seg button+button{border-left:1px solid var(--line)}
+#settings .st-seg button:hover{background:var(--hover);color:var(--text)}
+#settings .st-seg button.on{background:var(--sel);color:var(--text)}
+#settings select{font:inherit;font-size:13px;color:var(--text);background:var(--input);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+#settings .st-ok{color:var(--wa);font-weight:600}
+#settings .st-acct .nd{width:10px;height:10px;border-radius:50%;flex-shrink:0;background:var(--muted)}
+#settings .st-state.warn{color:#e8b339}#settings .st-state.bad{color:#e5534b}
+#settings .st-acct button,#settings .st-links button{font-size:13px;padding:5px 10px}
+#settings .st-links{padding:4px 18px 8px}
+#settings .st-none{margin:6px 18px;color:var(--muted);font-size:13px}
+#settings .st-foot{display:flex;justify-content:space-between;padding:12px 18px 0}
+#settings .st-link{border:0;background:none;padding:0;color:var(--faint);text-decoration:underline dotted;font-size:13px}
+#settings .st-link:hover{color:var(--text);background:none}
+@media (max-width:760px){
+  #settings{padding:0;align-items:stretch}
+  #settings .st-box,#settings .st-box.st-wide{width:100%;max-height:none;height:var(--vvh,100dvh);border-radius:0;border:0}
+  #settings .st-row:not(.st-check){flex-wrap:wrap}
+  #settings .st-row:not(.st-check) .st-ctl{width:100%}
+}
+
+/* the left panel's Settings button */
+.nv-bottom button.nv .gearic{width:14px;display:inline-block;text-align:center}
+
+/* message text size (Settings → Message text size) */
+.m{font-size:var(--msg-fs,14px)}
+#input{font-size:var(--msg-fs,14px)}
+@media (max-width:760px){#input{font-size:max(16px,var(--msg-fs,14px))}} /* iOS zooms into smaller text boxes */
+
+/* compact layout */
+html.compact .chat{padding:5px 12px;gap:8px}
+html.compact .chat .av{width:34px;height:34px;font-size:13px}
+html.compact .chat .net{width:15px;height:15px;font-size:9px}
+html.compact .chat{contain-intrinsic-size:auto 46px}
+html.compact #msgs{gap:1px;padding-top:10px;padding-bottom:10px}
+html.compact .m{padding:3px 9px 2px;border-radius:10px}
+
+/* account tags hidden */
+html.no-acct-tags .acct{display:none}

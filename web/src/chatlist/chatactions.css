@@ -1,0 +1,12 @@
+/* Chat management: the chat-row menu (ChatRowMenu.tsx) and pinned / muted marks in the chat list */
+.ca-menu{position:fixed;z-index:30;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 30px #0008;padding:6px;display:flex;flex-direction:column;gap:2px;min-width:220px;max-width:312px}
+.ca-menu .it{border:0;background:none;text-align:left;padding:7px 10px;border-radius:8px;color:inherit;font:inherit;cursor:pointer}
+.ca-menu .it:hover,.ca-menu .it:focus-visible{background:var(--btn-hover);outline:none}
+.ca-title{font-size:12px;color:var(--muted);padding:4px 10px 6px;border-bottom:1px solid var(--line);margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it.ca-sub{padding-left:34px;font-size:13px}
+.it.ca-danger{color:#e5484d}
+.it:disabled{opacity:.45;cursor:not-allowed}
+.ca-local{font-size:11px;color:var(--muted)}
+.chat .ca-pin,.chat .ca-mute{font-size:11px;flex-shrink:0;opacity:.7;margin-left:4px}
+.chat .badge.ca-muted{background:var(--muted)}
+@media (pointer:coarse){.ca-menu .it{min-height:44px;padding:11px 12px}.ca-menu{max-width:calc(100vw - 16px)}}

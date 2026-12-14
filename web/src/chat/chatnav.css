@@ -1,0 +1,93 @@
+/* In-chat navigation (ChatNav.tsx, Poll.tsx): pinned bar, @ button, unread line, dialogs, polls */
+.cn-pins{display:flex;align-items:center;gap:10px;padding:6px 10px 6px 14px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--panel) 92%,var(--bg));box-shadow:0 1px 2px #00000018;flex-shrink:0;min-height:46px}
+.cn-marks{position:relative;display:flex;flex-direction:column;gap:2px;width:3px;height:30px;flex-shrink:0;border-radius:2px}
+.cn-marks span{flex:1;min-height:0;border-radius:2px;background:color-mix(in srgb,var(--accent) 26%,transparent);transition:background .15s ease}
+.cn-marks span.on{background:var(--accent)}
+.cn-marks.track{display:block;background:color-mix(in srgb,var(--accent) 22%,transparent);overflow:hidden}
+.cn-marks.track .thumb{position:absolute;top:0;left:0;right:0;height:9px;border-radius:2px;background:var(--accent);transition:transform .18s ease}
+.cn-pinmain{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;text-align:left;border:0;background:none;padding:3px 6px;margin:-3px -6px;border-radius:8px;font-weight:400;color:var(--text);transition:background .12s ease}
+.cn-pinmain:hover{background:var(--hover)}
+.cn-pinhead{display:flex;align-items:baseline;gap:6px;max-width:100%;line-height:1.25}
+.cn-pinlabel{color:var(--accent);font-size:12px;font-weight:600;white-space:nowrap}
+.cn-pincount{color:var(--muted);font-size:11px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cn-pintext{font-size:13px;line-height:1.3;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text2,var(--text))}
+.cn-pinwho{color:var(--text);font-weight:500}
+.cn-pinmedia{color:var(--accent);font-weight:500}
+.cn-pinmiss{color:var(--muted);font-style:italic}
+.cn-pinacts{display:flex;align-items:center;gap:2px;flex-shrink:0}
+.cn-pinbtn{display:inline-flex;align-items:center;justify-content:center;gap:4px;border:0;background:none;color:var(--muted);min-width:30px;height:30px;padding:0 7px;border-radius:8px;font-size:13px;line-height:1;transition:background .12s ease,color .12s ease}
+.cn-pinbtn:hover{color:var(--text);background:var(--hover)}
+.cn-pinbtn.cn-pinall{padding:0 8px;background:color-mix(in srgb,var(--btn) 65%,transparent);color:var(--text2,var(--text))}
+.cn-pinbtn.cn-pinall:hover{background:var(--btn-hover);color:var(--text)}
+.cn-pinall-n{font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+.cn-pinbtn.cn-pinunpin:hover{color:var(--danger)}
+
+.cn-anchor .cn-at{position:absolute;right:18px;bottom:64px;width:40px;height:40px;border-radius:50%;padding:0;font-size:18px;font-weight:700;line-height:1;background:var(--panel);border:1px solid var(--line);box-shadow:0 2px 8px #0005;color:var(--accent)}
+.cn-at .n{position:absolute;top:-8px;left:50%;transform:translateX(-50%);min-width:20px;padding:1px 6px;border-radius:999px;background:var(--accent);color:#fff;font-size:11px;font-weight:600;line-height:16px}
+
+.cn-unread{display:flex;align-items:center;justify-content:center;margin:10px -20px;padding:3px 0;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent);font-size:12px;font-weight:600;scroll-margin-top:8px}
+#msgs .day{cursor:pointer}
+
+.cn-back{position:fixed;inset:0;z-index:40;background:#0008;display:flex;align-items:center;justify-content:center;padding:16px}
+.cn-dlg{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 40px #0009;width:min(420px,100%);max-height:min(80vh,640px);display:flex;flex-direction:column}
+.cn-dlg.wide{width:min(520px,100%)}
+.cn-head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px 6px}
+.cn-head .x{border:0;background:none;color:var(--muted);padding:2px 8px}
+.cn-body{padding:4px 14px 14px;display:flex;flex-direction:column;gap:10px;min-height:0;overflow-y:auto}
+.cn-body p{margin:0;font-size:14px;line-height:1.4}
+.cn-quote{font-size:13px;background:var(--chip,var(--hover));border-left:3px solid var(--accent);border-radius:6px;padding:6px 10px;overflow-wrap:anywhere;max-height:120px;overflow:hidden}
+.cn-foot{display:flex;justify-content:flex-end;gap:8px}
+.cn-note{color:var(--muted);font-size:12px !important}
+.cn-chips{display:flex;flex-wrap:wrap;gap:6px}
+.cn-chips button{padding:4px 10px;font-size:13px;border-radius:999px}
+.cn-date{display:flex;gap:8px}
+.cn-date input{flex:1;min-width:0}
+.cn-pinfilter{width:100%;padding:7px 10px;font-size:13px;border-radius:8px;flex-shrink:0}
+.cn-pinlist{display:flex;flex-direction:column;gap:4px}
+.cn-pinempty{color:var(--muted);font-size:13px;text-align:center;padding:20px 8px}
+.cn-pinrow{display:flex;align-items:center;gap:4px;border-radius:10px;border-left:3px solid transparent;padding-left:2px;transition:background .12s ease}
+.cn-pinrow:hover{background:var(--hover)}
+.cn-pinrow.on{border-left-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.cn-pinpick{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;border:0;background:none;padding:8px 8px;border-radius:8px;font-weight:400;color:var(--text)}
+.cn-pinpick:hover{background:none}
+.cn-pinmeta{display:flex;align-items:center;gap:6px;font-size:12px;line-height:1.2}
+.cn-pinnum{color:var(--accent);font-weight:600;font-variant-numeric:tabular-nums}
+.cn-pindate{color:var(--muted)}
+.cn-pinpick .cn-pintext{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.35}
+.cn-pinrow .cn-pinunpin{margin-right:4px;opacity:.45}
+.cn-pinrow:hover .cn-pinunpin,.cn-pinrow:focus-within .cn-pinunpin{opacity:1}
+.cn-info{margin:0;display:flex;flex-direction:column;gap:8px}
+.cn-info div{display:grid;grid-template-columns:110px 1fr;gap:8px;font-size:13px}
+.cn-info dt{color:var(--muted)}
+.cn-info dd{margin:0;overflow-wrap:anywhere}
+.cn-id{font-family:ui-monospace,monospace;font-size:12px}
+.cn-copy{border:0;background:none;color:var(--muted);padding:0 6px}
+@media (pointer:coarse){
+  .cn-pinbtn{min-width:36px;height:36px}
+  .cn-pinrow .cn-pinunpin{opacity:.85}
+}
+@media (max-width:760px){
+  .cn-pins{padding:6px 8px 6px 12px;gap:8px}
+  .cn-back{align-items:flex-end;padding:0}
+  .cn-dlg,.cn-dlg.wide{width:100%;border-radius:14px 14px 0 0;max-height:calc(var(--vvh,100dvh) - 40px);padding-bottom:env(safe-area-inset-bottom)}
+  .cn-info div{grid-template-columns:1fr;gap:1px}
+}
+
+.pl-card{min-width:min(280px,70vw);display:flex;flex-direction:column;gap:6px;padding:2px 0}
+.pl-q{font-weight:600;white-space:pre-wrap}
+.pl-kind,.pl-note{color:var(--muted);font-size:12px}
+.pl-opts{display:flex;flex-direction:column;gap:5px}
+.pl-opt{display:flex;align-items:center;gap:8px;text-align:left;font-weight:400;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 60%,transparent);color:var(--text);cursor:pointer}
+.pl-opt:hover:not(:disabled),.pl-opt.on{border-color:var(--accent)}
+.pl-res{position:relative;display:flex;gap:8px;align-items:baseline;padding:4px 0 8px;font-size:14px}
+.pl-pct{width:38px;flex-shrink:0;font-weight:600;font-size:13px;text-align:right}
+.pl-txt{flex:1;min-width:0;overflow-wrap:anywhere}
+.pl-mine{color:var(--accent)}
+.pl-bar{position:absolute;left:46px;bottom:2px;height:3px;border-radius:2px;background:color-mix(in srgb,var(--accent) 55%,transparent);max-width:calc(100% - 46px)}
+.pl-res.chosen .pl-bar,.pl-res.correct .pl-bar{background:var(--accent)}
+.pl-err{color:var(--danger-soft,var(--danger));font-size:12px}
+.pl-err button{padding:1px 8px;font-size:12px}
+.pl-foot{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px}
+.pl-foot span{flex:1}
+.pl-foot button{padding:2px 10px;font-size:12px}
+.pl-refresh{border:0;background:none;color:var(--muted)}

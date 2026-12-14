@@ -1,0 +1,82 @@
+/* Gmail threads as email cards (EmailView.tsx) and the email composer (EmailComposer.tsx) */
+
+/* the card replaces the bubble's sender line; emails read better wide */
+.m.email:has(.em-card){width:min(760px,94%);max-width:none;padding:8px 12px 4px}
+.m.email:has(.em-card) > .s{display:none}
+.m.email:has(.em-card.folded){padding:4px 10px}
+.m.email:has(.em-card.folded) > .t{display:none}
+.em-card{white-space:normal;display:flex;flex-direction:column;gap:6px;min-width:0}
+.em-head{display:flex;align-items:flex-start;gap:10px;min-width:0}
+.em-av{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:600}
+.em-who{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.em-from{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.em-addr{color:var(--muted);font-size:12px}
+.em-to{all:unset;cursor:pointer;color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.em-to:hover{color:var(--text)}
+.em-to:focus-visible{outline:2px solid var(--accent);border-radius:4px}
+.em-caret{font-size:10px}
+.em-date{flex:none;color:var(--muted);font-size:12px;white-space:nowrap;padding-top:2px}
+.em-star,.em-fold{all:unset;cursor:pointer;color:var(--muted);font-size:16px;line-height:1;padding:0 2px}
+.em-star.on{color:#f4b400}
+.em-star:hover,.em-fold:hover{color:var(--text)}
+.em-details{font-size:12px;border-collapse:collapse;background:var(--hover);border-radius:8px;overflow:hidden}
+.em-details th{text-align:right;color:var(--muted);font-weight:400;padding:3px 8px;vertical-align:top;white-space:nowrap}
+.em-details td{padding:3px 8px 3px 0;overflow-wrap:anywhere}
+.em-body{white-space:pre-wrap;overflow-wrap:anywhere}
+.em-body.clamp{max-height:22em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 75%,transparent);mask-image:linear-gradient(#000 75%,transparent)}
+.em-link,.em-acts button,.em-bar button{all:unset;cursor:pointer;color:var(--link);font-size:12px}
+.em-link:hover,.em-acts button:hover,.em-bar button:hover{text-decoration:underline}
+.em-acts{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding-top:2px}
+.em-acts .grow,.em-bar .grow{flex:1}
+.em-acts .em-view{color:var(--muted)}
+@media (hover:hover){.em-acts{opacity:.75}.m:hover .em-acts{opacity:1}}
+.em-frame{display:block;width:100%;border:0;border-radius:8px;background:#fff}
+.em-bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.em-bar button{color:var(--muted)}
+.em-err{color:var(--danger-soft);font-size:12px}
+.em-atts{display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--hairline,var(--line));padding-top:6px}
+.em-atts-h{font-size:12px;color:var(--muted)}
+.em-att{min-width:0}
+/* folded older email: one line */
+.em-card.folded{flex-direction:row;align-items:center;gap:8px;cursor:pointer;white-space:nowrap}
+.em-card.folded .em-av{width:22px;height:22px;font-size:10px}
+.em-card.folded .em-fname{font-weight:600;flex:none;max-width:30%;overflow:hidden;text-overflow:ellipsis}
+.em-card.folded .em-snip{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;color:var(--muted);font-size:13px}
+.em-card.folded .em-star{cursor:default}
+.em-card.folded .em-date{padding-top:0}
+.em-card.folded:focus-visible{outline:2px solid var(--accent);border-radius:6px}
+/* chat header */
+.em-headx{display:inline-flex;gap:6px;align-items:center;min-width:0;overflow:hidden;font-weight:400}
+.em-label{font-size:11px;padding:1px 7px;border-radius:9px;background:var(--chip,var(--hover));color:var(--muted);white-space:nowrap}
+.em-label.imp{color:#f4b400}
+.em-count{font-size:12px;color:var(--muted);white-space:nowrap}
+.em-headx .em-link{white-space:nowrap}
+@media (max-width:760px){.em-headx .em-label:nth-child(n+3),.em-count{display:none}}
+
+/* composer */
+#compose.ec{flex-wrap:wrap}
+.ec-top{flex-basis:100%;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px}
+.ec-modes{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.ec-modes button{border:0;border-radius:0;background:none;padding:3px 10px;font-size:12px;color:var(--muted);cursor:pointer}
+.ec-modes button+button{border-left:1px solid var(--line)}
+.ec-modes button.on{background:var(--sel,var(--hover));color:var(--text);font-weight:600}
+.ec-base{color:var(--muted);display:inline-flex;align-items:center;gap:4px;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ec-x{all:unset;cursor:pointer;padding:0 4px}
+.ec-x:hover{color:var(--text)}
+.ec-rcpt{all:unset;flex-basis:100%;display:flex;gap:12px;align-items:baseline;font-size:12px;color:var(--text);cursor:pointer;min-width:0;overflow:hidden;white-space:nowrap}
+.ec-rcpt:focus-visible{outline:2px solid var(--accent);border-radius:4px}
+.ec-r{overflow:hidden;text-overflow:ellipsis}
+.ec-k{color:var(--muted)}
+.ec-edit{color:var(--link);margin-left:auto}
+.ec-rcpt:hover .ec-edit{text-decoration:underline}
+.ec-fields{flex-basis:100%;display:flex;flex-direction:column;gap:4px}
+.ec-fields label{display:flex;align-items:center;gap:8px;font-size:12px}
+.ec-fields label > span{width:52px;color:var(--muted);text-align:right;flex:none}
+.ec-fields input:not([type=checkbox]){flex:1;min-width:0;padding:4px 8px;font-size:13px}
+.ec-fields .ec-keep{padding-left:60px;color:var(--muted)}
+.ec-link{all:unset;cursor:pointer;color:var(--link);font-size:12px;align-self:flex-end}
+.ec-files{flex-basis:100%;display:flex;gap:6px;flex-wrap:wrap}
+.ec-files .filechip{display:inline-flex;align-items:center;gap:6px;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--panel);font-size:12px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ec-files .filechip button{all:unset;cursor:pointer;color:var(--muted)}
+.ec-files .filechip button:hover{color:var(--danger)}
+#compose.ec textarea#input{max-height:240px}

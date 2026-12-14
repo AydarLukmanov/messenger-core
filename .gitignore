@@ -1,0 +1,31 @@
+data/
+.env
+.env.*
+!.env.example
+messenger
+web/node_modules/
+web/dist/
+oauth-site/.wrangler/
+.DS_Store
+web/tsconfig.tsbuildinfo
+
+# Never publish personal data, even if it ends up outside data/
+*.db
+*.db-shm
+*.db-wal
+*.log
+tg-session*.json
+gmail*.json
+drive*.json
+zalo*.json
+accounts.json
+cli-token
+*.pem
+
+# Personal agent instructions; personal notes and data live in ~/.messenger
+/CLAUDE.md
+/project/
+/handoffs/
+
+# Built CLI binary (make)
+/msg

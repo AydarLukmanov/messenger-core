@@ -1,0 +1,36 @@
+/* The global 🗣 "dictate a task" button and its dialog (QuickDictate.tsx) */
+/* It sits in the top bars beside ☰ (App.tsx), so it never covers messages or a page's controls:
+   computer: the workspace bar; phone: the end of the search row under ☰ (an open page goes back to it with ‹ or a swipe) */
+.qdict{flex-shrink:0;padding:0;line-height:1;font-size:17px}
+.workspace-bar .qdict{width:36px;height:34px}
+#searchrow{display:flex;gap:6px;align-items:center}
+#searchrow #search{flex:1;min-width:0}
+#searchrow .qdict{display:none}
+@media (max-width:760px){
+  #searchrow .qdict{display:block;width:44px;height:44px;font-size:19px}
+}
+/* the launch picker (ProjectLaunchSettings) looks like the fields above it */
+.qd .project-launch-pickers select{font:inherit;font-size:14px;color:var(--text);background:var(--input);border:1px solid var(--line);border-radius:8px;padding:8px 10px;outline:none}
+.qd .project-launch-pickers label{display:flex;flex-direction:column;gap:4px}
+@media (min-width:761px) and (pointer:coarse){.workspace-bar .qdict{min-width:44px;min-height:44px}}
+.qd .ui-dlg-body{gap:10px}
+.qd-rec{display:flex;align-items:center;gap:10px}
+.qd-mic{width:44px;height:44px;border-radius:50%;font-size:20px;padding:0;flex-shrink:0}
+.qd-mic.live,.qd-mic.starting{background:rgba(229,57,53,.2);border-color:rgba(229,57,53,.7)}
+.qd-st{color:var(--muted);font-size:13px;flex:1}
+.qd-lvl{width:80px;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.qd-lvl span{display:block;height:100%;background:#e53935;transition:width .08s}
+.qd-text{width:100%;box-sizing:border-box;resize:vertical;min-height:100px;font:inherit}
+.qd-f{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
+.qd-f select,.qd-f input{font:inherit;font-size:14px;color:var(--text);background:var(--input);border:1px solid var(--line);border-radius:8px;padding:8px 10px;outline:none}
+.qd-f select:focus,.qd-f input:focus{border-color:var(--accent)}
+.qd-btns{display:flex;align-items:center;gap:8px}
+.qd-hint{flex:1;font-size:12px;color:var(--muted)}
+.qd-tri{display:flex;align-items:center;gap:8px;font-size:13px;min-height:20px}
+.qd-tri>span{flex:1;min-width:0}
+.qd-tri.busy>span{color:var(--muted)}
+.qd-engine{font-size:12px;padding:2px 4px;max-width:110px}
+.qd-row{display:flex;gap:10px}
+.qd-row .qd-f{flex:1;min-width:0}
+.qd-chrome{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text);cursor:pointer;user-select:none}
+.qd-chrome input[type=checkbox]{width:16px;height:16px;margin:0;accent-color:var(--accent)}

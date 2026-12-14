@@ -1,0 +1,77 @@
+/* "What next?" review (ProjectsNext.tsx) */
+.pn-btn{padding:5px 12px;font-weight:600;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.pn-btn.on{box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 40%,transparent)}
+.pn-n{font-size:11px;min-width:18px;padding:0 5px;border-radius:9px;background:#fff;color:var(--accent);text-align:center;line-height:16px}
+.pn-dot{width:8px;height:8px;border-radius:50%;background:#fff;animation:pt-pulse 1.2s ease-in-out infinite}
+
+.pn{outline:none;margin:4px 14px 14px;padding:12px 14px 10px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:14px;background:var(--panel);display:flex;flex-direction:column;gap:10px}
+.pn-top{display:flex;align-items:center;gap:8px;min-width:0}
+.pn-top b{font-size:15px;white-space:nowrap}
+.pn-top .grow{flex:1}
+.pn-sub{color:var(--muted);font-size:12px;font-weight:400}
+.pn-top .pn-sub{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.pn-ghost{background:transparent;border-color:transparent;color:var(--muted);padding:6px 10px;white-space:nowrap}
+.pn-ghost:hover:not(:disabled){background:var(--btn);color:var(--text)}
+.pn-ghost:disabled{opacity:.3;cursor:default}
+.pn-x{font-size:16px}
+
+.pn-think{display:flex;gap:14px;align-items:center;padding:18px 4px;line-height:1.5}
+.pn-spin{width:22px;height:22px;flex-shrink:0;border-radius:50%;border:3px solid color-mix(in srgb,var(--accent) 25%,transparent);border-top-color:var(--accent);animation:pn-spin 1.4s linear infinite}
+@keyframes pn-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.pn-spin,.pn-dot{animation:none}}
+
+.pn-ask,.pn-reject{display:flex;flex-direction:column;gap:8px}
+.pn-ask textarea,.pn-reject textarea{resize:none;padding:10px 12px;font-size:15px;min-height:44px}
+.pn-row{display:flex;flex-wrap:wrap;gap:8px}
+.pn-reasons{display:grid;grid-template-columns:repeat(3,1fr)}
+.pn-reasons .pn-big{padding:8px 10px}
+.pn-big{min-height:44px;padding:8px 18px;font-size:15px;border-radius:10px}
+.pn-err{color:var(--danger);font-size:13px}
+.pn-empty{display:flex;flex-direction:column;gap:12px;align-items:flex-start;padding:8px 0;color:var(--muted)}
+
+.pn-cardwrap{display:flex;flex-direction:column;gap:10px}
+.pn-nav{display:flex;align-items:center;justify-content:center;gap:6px}
+.pn-nav .pn-ghost{font-size:20px;line-height:1;padding:4px 14px}
+.pn-count{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.pn-card{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg);touch-action:pan-y;transition:transform .15s ease-out,opacity .15s}
+.pn-tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px}
+.pn-kind{padding:2px 9px;border-radius:9px;font-weight:600;background:color-mix(in srgb,var(--text) 10%,transparent)}
+.pn-kind.continue{background:color-mix(in srgb,var(--accent) 25%,transparent)}
+.pn-kind.new{background:color-mix(in srgb,#3fb950 25%,transparent)}
+.pn-proj{font-weight:600;color:var(--muted)}
+.pn-id{color:var(--faint)}
+.pn-effort{padding:1px 8px;border-radius:9px;color:var(--muted);border:1px solid var(--line)}
+.pn-title{margin:10px 0 6px;font-size:19px;line-height:1.3;font-weight:650}
+.pn-why{margin:0;font-size:15px;line-height:1.5;color:var(--text)}
+.pn-needs{margin-top:10px;padding:8px 10px;border-radius:8px;font-size:14px;background:color-mix(in srgb,#e8b339 18%,transparent);border:1px solid color-mix(in srgb,#e8b339 45%,transparent)}
+.pn-more{margin-top:10px;padding:6px 0;background:none;border:none;color:var(--muted);font-size:13px;text-align:left}
+.pn-more:hover{color:var(--text)}
+.pn-details{font-size:14px;line-height:1.45;border-top:1px solid var(--line);margin-top:4px;padding-top:6px}
+.pn-details p{margin:6px 0}
+.pn-body{white-space:pre-wrap}
+.pn-launch{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.pn-launch label{display:grid;gap:4px;font-size:12px;color:var(--muted)}
+.pn-launch select,.pn-launch input{font:inherit;font-size:14px;color:var(--text);background:var(--input);border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-height:36px}
+
+.pn-acts{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px}
+.pn-acts button{min-height:52px;font-size:16px;font-weight:600;border-radius:12px;white-space:nowrap;padding:6px 8px}
+.pn-run{font-size:17px!important}
+.pn-acts .pn-rej{color:var(--danger)}
+.pn-reject .pn-rej{color:#fff}
+.pn-keys{color:var(--faint);font-size:11px;text-align:center}
+@media (hover:none),(max-width:700px){
+  .pn{margin:4px 8px 12px;padding:12px}
+  .pn-keys{display:none}
+  .pn-btn{padding:6px 12px}
+  .pn-title{font-size:20px}
+  .pn-acts button{min-height:56px}
+}
+@media (max-width:480px){
+  .pn-hide-s{display:none}
+  .pn-ask textarea{min-height:68px} /* the hint's placeholder needs two lines here */
+  .pn-acts button{font-size:15px}
+  .pn-run{font-size:16px!important}
+  /* the header must fit: back, To do|All, What next?, reload (the page title goes; the left menu says where you are) */
+  #head:has(.pn-btn)>span:first-of-type,#head:has(.pn-btn)>.sub{display:none}
+  #head:has(.pn-btn) .seg button{white-space:nowrap}
+}

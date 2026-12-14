@@ -1,0 +1,94 @@
+/* Agents view: small additions (see styles.css for the base .hd-* rules) */
+.hd-row:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.hd-pickbtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:4px}
+.hd-pickbtns button{padding:7px 14px;font-size:13px}
+.hd-conn-closed{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:3px 8px;z-index:2}
+.hd-conn-closed button{padding:0 4px;font-size:12px;color:var(--accent);background:none;border:0;cursor:pointer;text-decoration:underline}
+.hd-right .hd-danger:hover{color:#e5534b}
+/* 🎤: visible while the mic starts, and keyboard focus */
+.hd-input .hd-mic.starting{animation:hd-mic-pulse 1s ease-in-out infinite}
+.hd-input .hd-mic:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+@keyframes hd-mic-pulse{50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.hd-input .hd-mic.starting{animation:none}}
+
+/* ---- wave 1: list rows, header, sidebar chrome ---- */
+#hd .hd-sect{padding:10px 10px 8px 12px;border-bottom:1px solid var(--line)}
+#hd .hd-sect .hd-newbtn{font-size:13px;font-weight:600;color:var(--text);background:var(--btn);border:1px solid var(--line);border-radius:8px;padding:4px 10px;line-height:1.2}
+#hd .hd-sect .hd-newbtn:hover{background:var(--btn-hover)}
+#hd .hd-row{grid-template-columns:10px minmax(0,1fr) auto;gap:3px 8px;padding:8px 10px 8px 7px}
+#hd .hd-l1{display:flex;align-items:baseline;gap:6px;min-width:0}
+#hd .hd-name{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#hd .hd-prog{flex-shrink:0;color:var(--faint);font-size:11px;font-weight:400}
+#hd .hd-ago{color:var(--faint);font-size:11px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#hd .hd-l3{color:var(--muted)}
+#hd .hd-stw{font-weight:600;margin-right:6px}
+#hd .hd-stw.working{color:#c8901a}#hd .hd-stw.blocked,#hd .hd-stw.error{color:var(--danger)}
+#hd .hd-stw.done{color:#26a454}#hd .hd-stw.idle{color:var(--accent)}#hd .hd-stw.fin{color:var(--faint)}
+#hd .hd-sname{padding:10px 8px 4px}
+@media (hover:hover) and (pointer:fine){#hd .hd-sadd>button{opacity:0}#hd .hd-space:hover .hd-sadd>button,#hd .hd-sadd>button:focus-visible,#hd .hd-sadd>button[aria-expanded=true]{opacity:1}}
+#hd .hd-smenu{border-radius:12px;padding:6px;min-width:180px;box-shadow:0 8px 30px #0008}
+#hd .hd-smenu button{border-radius:8px}
+#hd .hd-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px}
+.hd-showfin{display:flex;align-items:center;gap:6px;cursor:pointer;color:var(--text2)}
+.hd-showfin input{margin:0;accent-color:var(--accent)}
+.hd-skel{padding:8px 4px}
+.hd-skel-row{padding:10px 8px;display:flex;flex-direction:column;gap:7px}
+.hd-skel-row i{display:block;height:10px;border-radius:5px;background:var(--hover);animation:hd-skel 1.2s ease-in-out infinite}
+.hd-skel-row i+i{width:70%;height:8px}
+@keyframes hd-skel{50%{opacity:.45}}
+/* header: 52px like the chat header, name first, details on a second line */
+#hd .hd-tabs{height:52px;overflow:visible}
+#hd .hd-title{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding:0 12px 0 6px;flex:1;min-width:0}
+.hd-tl1{display:flex;align-items:center;gap:8px;min-width:0;max-width:100%}
+.hd-tl1 b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.hd-tl2{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#hd .hd-right{gap:4px;padding-right:10px;flex-shrink:0}
+#hd .hd-right .ui-ib{padding:6px 8px;font-size:15px}
+.hd-seg{display:inline-flex;padding:2px;border-radius:8px;background:var(--chip);border:1px solid var(--line);margin-right:4px}
+#hd .hd-seg button{border:0;border-radius:6px;background:none;padding:4px 10px;font-size:12.5px;color:var(--muted);white-space:nowrap;height:auto}
+#hd .hd-seg button.on{background:var(--bg);color:var(--text);box-shadow:0 1px 2px rgba(0,0,0,.15)}
+#hd .hd-seg button:hover:not(.on){color:var(--text)}
+/* input bar keys: quieter, readable labels */
+#hd .hd-input .hd-qk{font-size:11.5px;color:var(--text2);background:none;min-width:30px}
+#hd .hd-input .hd-qk:hover:not(:disabled){background:var(--btn-hover)}
+#hd .hd-input .hd-talk{max-width:110px;background:var(--btn);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:4px 6px;align-self:stretch}
+@media (max-width:760px){
+  #hd .hd-tabs{height:56px}
+  #hd .hd-tabs .hd-cur{padding:0 4px 0 8px!important;flex:1;min-width:0}
+  #hd .hd-caret{position:static;transform:none;background:none;padding:0 0 0 2px;font-size:12px;color:var(--muted)}
+  .hd-cbadge{position:absolute;top:6px;right:0;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#e5534b;color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center}
+  #hd .hd-seg{margin-right:0}
+  #hd .hd-seg button{padding:5px 8px;font-size:15px}
+  #hd .hd-right{padding-right:4px;gap:0}
+  #hd .hd-right .ui-ib{min-width:40px;min-height:40px}
+  #hd .hd-row{padding:11px 10px 11px 8px}
+  #hd .hd-ago,#hd .hd-prog{font-size:12px}
+  #hd .hd-sect .hd-newbtn{font-size:15px;padding:6px 12px}
+  #hd .hd-input .hd-qk{font-size:13px}
+}
+#hd .hd-sect .hd-newbtn{white-space:nowrap;display:inline-flex;align-items:center}
+#hd .hd-sect .hd-newbtn span{display:inline}
+@media (max-width:760px){
+  #hd .hd-tabs .hd-caret{display:none}
+  #hd .hd-cname::after{content:'▾';color:var(--muted);font-size:12px;flex-shrink:0}
+  #hd .hd-cname .hd-pill{font-size:10.5px;padding:3px 6px}
+  #hd .hd-cur .hd-crumb{line-height:1.2}
+  .hd-cbadge{top:4px;right:-2px}
+}
+
+/* ---- wave 2 ---- */
+/* no terminal / herdr-core down: the main pane says why; an input bar of disabled keys is just noise */
+#hd .hd-input.hd-input-off{display:none}
+#hd .hd-sect .hd-newbtn:disabled{opacity:.45;cursor:default}
+#hd .hd-offline{display:flex;flex-direction:column;gap:2px;padding:14px 12px;color:var(--muted);font-size:12.5px;text-align:left}
+#hd .hd-offline b{color:var(--text);font-weight:600;font-size:13px}
+#hd .hd-offline b::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--danger);margin-right:7px;vertical-align:1px}
+@media (max-width:760px){
+  /* phone: one compact keys row (36px) above the message box; /new keeps its width instead of clipping */
+  #hd .hd-input{row-gap:6px}
+  #hd .hd-input .hd-qk,#hd .hd-input .hd-mic,#hd .hd-input .hd-talk{min-height:36px;height:36px;padding-top:0;padding-bottom:0}
+  #hd .hd-input .hd-qk{flex:1 1 0;min-width:0;font-size:13px;padding:0 2px}
+  #hd .hd-input .hd-qk.hd-qnew{flex:1.4 1 0}
+  #hd .hd-input .hd-talk{max-width:none;flex:0 0 auto;font-size:12px;padding:0 4px}
+  #hd .hd-input .hd-mic{min-width:38px;flex:0 0 38px;padding:0}
+}

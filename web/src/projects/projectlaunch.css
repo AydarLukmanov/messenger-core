@@ -1,0 +1,22 @@
+.project-launch-settings{display:grid;gap:12px;width:100%;min-width:0}
+.project-launch-pickers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px}
+.project-launch-pickers select{width:100%;min-width:0;text-overflow:ellipsis}
+.project-launch-presets{display:flex;flex-wrap:wrap;gap:8px}
+.project-effort{margin:0;padding:0;border:0;min-width:0}
+.project-effort legend{padding:0;margin-bottom:5px;color:var(--muted);font-size:12px}
+.project-effort-options{display:flex;flex-wrap:wrap;gap:4px}
+.project-effort .project-effort-options label{display:block;position:relative;flex:none;min-width:0;cursor:pointer}
+.project-effort .project-effort-options input{position:absolute;opacity:0;inset:0;margin:0;width:100%;height:100%;cursor:inherit}
+.project-effort-options span{display:grid;place-items:center;min-height:36px;padding:0 10px;border:1px solid var(--line);border-radius:8px;color:var(--text);text-transform:capitalize}
+.project-mode .project-effort-options span{text-transform:none}
+.project-effort-options input:checked+span{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,var(--bg));font-weight:650}
+.project-effort-options input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.project-effort:disabled{opacity:.6}
+@media (pointer:coarse){.project-effort-options span,.project-launch-pickers select{min-height:44px}}
+/* the "▶ Run" toggle and its panel: Projects quick-add and the 🗣 dictate dialog (QuickDictate.tsx) */
+.pj-run-toggle.on{box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 45%,transparent)}
+.pj-add-run{display:flex;flex-direction:column;gap:10px;padding-top:8px;border-top:1px solid var(--line)}
+.pj-add-run label{font-size:12px;color:var(--muted)}
+.pj-add-run select{max-width:none;min-height:34px;font-size:13px}
+.pj-add-run-acts{display:flex;gap:8px;align-items:center}
+.pj-add-run-acts button{padding:7px 14px;font-weight:600}

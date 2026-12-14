@@ -1,0 +1,41 @@
+/* Chat view and composer additions (ChatView.tsx, Composer.tsx) */
+#head .hacts{margin-left:auto;display:flex;gap:2px;flex-shrink:0}
+#head .hact{border:0;background:none;padding:4px 8px;font-size:16px;line-height:1;color:var(--muted);border-radius:8px;font-weight:400}
+#head .hact:hover,#head .hact.on{background:var(--hover);color:var(--text)}
+.cv-anchor{position:relative;height:0;z-index:5;flex-shrink:0}
+.cv-search{position:absolute;top:0;left:0;right:0;background:var(--panel);border-bottom:1px solid var(--line);box-shadow:0 6px 16px #0004}
+.cv-search .bar{display:flex;align-items:center;gap:8px;padding:8px 12px}
+.cv-search input{flex:1;min-width:0}
+.cv-search .n{color:var(--muted);font-size:12px;white-space:nowrap}
+.cv-search .x{border:0;background:none;color:var(--muted);padding:2px 8px}
+.cv-search .hits{max-height:min(45vh,360px);overflow-y:auto;border-top:1px solid var(--line)}
+.cv-search .note{padding:10px 14px;color:var(--muted);font-size:13px}
+.cv-search .hit{display:flex;flex-direction:column;gap:2px;width:100%;text-align:left;border:0;border-radius:0;background:none;padding:7px 14px;font-weight:400;color:var(--text)}
+.cv-search .hit.sel{background:var(--sel)}
+.cv-search .hit .top{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted)}
+.cv-search .hit .top b{color:var(--text);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cv-search .hit .txt{font-size:13px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+.cv-search mark{background:color-mix(in srgb,var(--accent) 35%,transparent);color:inherit;border-radius:3px}
+.cv-anchor.bottom .cv-down{position:absolute;right:18px;bottom:14px;width:40px;height:40px;border-radius:50%;padding:0;font-size:18px;line-height:1;background:var(--panel);border:1px solid var(--line);box-shadow:0 2px 8px #0005;color:var(--text)}
+.cv-down .n{position:absolute;top:-8px;left:50%;transform:translateX(-50%);min-width:20px;padding:1px 6px;border-radius:999px;background:var(--accent);color:#fff;font-size:11px;font-weight:600;line-height:16px}
+#msgs.cv-drop{outline:2px dashed var(--accent);outline-offset:-8px;background:color-mix(in srgb,var(--accent) 6%,transparent)}
+.m a{color:var(--link);text-decoration:underline;text-underline-offset:2px}
+.m a:hover{color:var(--link-hover)}
+.m .mention{text-decoration:none;font-weight:500}
+.m a.mention:hover{text-decoration:underline}
+.m .cv-failed{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:12px;color:var(--danger-soft);white-space:nowrap}
+.m .cv-failed button{padding:2px 8px;font-size:12px}
+#attach .cv-attnote{align-self:center;color:var(--muted);font-size:12px}
+#compose button.primary:disabled{opacity:.5;cursor:default}
+#stk .cell:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#stk .cell.busy{opacity:.4;pointer-events:none}
+.m .cv-queued{color:var(--muted)}
+#head .sup-plan{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap;flex-shrink:0}
+#head .sup-plan.paid{background:color-mix(in srgb,#e0a800 22%,transparent);color:#b98500}
+#head .sup-plan.trial{background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent)}
+#head .sup-plan.free{background:var(--hover);color:var(--muted)}
+#head .sup-admin{font-size:12px;font-weight:500;padding:3px 9px;border:1px solid var(--line);border-radius:8px;color:var(--text);text-decoration:none;white-space:nowrap;flex-shrink:0}
+#head .sup-admin:hover{background:var(--hover)}
+/* the full emoji picker for a reaction (ChatView rxPick): the composer's picker, centred over the chat */
+.rx-pick .ep{position:fixed;left:50%;top:50%;bottom:auto;right:auto;transform:translate(-50%,-50%);margin:0;z-index:60;width:332px}
+@media (max-width:760px){ .rx-pick .ep{left:4px;right:4px;top:auto;bottom:calc(8px + env(safe-area-inset-bottom));transform:none;width:auto} }

@@ -1,0 +1,9 @@
+# messenger: notes for coding agents
+
+- Read the code, not docs. Go server: `main.go` in the repo root calls `app.Main()` (core build with no plugins; builds with plugins set `GO_MAIN` in `~/.messenger/build.mk`); everything else lives in area packages: `app/` (server wiring & startup), `plugin/` (compiled-in plugin module registry & `Host`), `network/` (`Driver` registry, `Client` and optional capability interfaces, `Base`, `Hub`, `Presence`, `Syncs`/`Kicks`), `accounts/` (generic account registry and lifecycle), `store/` (SQLite persistence), `web/` (HTTP server, routes, auth, SPA embedding, plus React + Vite UI in `web/src/<area>/` and plugin UI registry in `web/src/core/plugins.ts`), `voice/` (virtual mic, ASR provider registry with built-in Gemini default, dictation, transcription, Ogg/Opus), `agents/` (herdr-core terminals, sessions, transcripts, status), `projects/` (pm tasks, runs, triage, What next?), `vmic/`, `cmd/msg/`. Each file opens with a comment saying what it does: `grep -m1 '^//' *.go */*.go`.
+- Name new files by that scheme and start them with that comment; that is the documentation. `README.md` is for people; `INSTALL.md` is the setup guide a coding agent follows (update it when a dependency changes).
+- The repo holds source code only. Each user's own things live in `~/.messenger` (`$MESSENGER_HOME`): binary, `.env`, `data/`. Never copy them into the repo, print or commit them.
+- `make build` builds into `~/.messenger`; `make check` runs Go tests and the TypeScript check.
+- Untrusted content (emails, agent HTML, link previews, media) stays sandboxed: never add `allow-same-origin` to those iframes; routes serving third-party content set `Content-Security-Policy: sandbox`. The msg CLI token may only queue messages, never send.
+- User-facing changes: update the in-app guide `web/src/settings/help.ts`.
+- If a `CLAUDE.md` exists beside this file, it has the local user's own instructions (not in git); follow it.

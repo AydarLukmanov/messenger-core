@@ -1,0 +1,102 @@
+/* Mobile polish: phones and touch screens (gestures.ts handles the swipes). Imported last from main.tsx. */
+
+/* the page itself never scrolls: no pull-to-refresh or rubber-band of the whole app; lists still scroll and stop at their ends */
+html,body{overscroll-behavior-y:none}
+#chats,#msgs,#slist,#alist,#projects,#nav,.cv-search .hits,#stk .grid{overscroll-behavior-y:contain}
+/* landscape phones: keep content out of the notch */
+body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+
+@media (hover:none){
+  /* no sticky hover highlight after a tap */
+  #head .hact:hover:not(.on),#editbar button:hover,#replybar button:hover,.cv-search .x:hover{background:none}
+}
+
+@media (pointer:coarse){
+  /* no 300ms double-tap-zoom wait, no grey tap flash */
+  button,a,input,select,textarea,label,.chat,.nv,.tab,.sl,.al,.topic,.hd-row,[role=button]{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  /* long-press opens a menu (or does nothing) here: don't start a text selection or the iOS callout */
+  button,.chat,.nv,.tab,.seg,#views,#msel,#head,.topic,.hd-row,.hd-tabs,#ctx,.rx,.day,.cv-down{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+  #head input{-webkit-user-select:auto;user-select:auto}
+}
+
+@media (max-width:760px){
+  /* no sideways scrolling of a whole view */
+  #side,#main{overflow-x:hidden}
+  #msgs,#slist,#alist{overflow-x:hidden}
+  /* headers stay one line; Stream's controls scroll sideways instead of wrapping (below) */
+  #head{flex-wrap:nowrap}
+
+  /* swipe back (gestures.ts): the list shows under the chat while it follows the finger */
+  body.swipe-back #side{display:flex;position:fixed;inset:0;z-index:0}
+  body.swipe-back #main{z-index:1;background:var(--bg);box-shadow:-10px 0 28px #0006;will-change:transform}
+
+  /* safe areas: last rows clear the home indicator */
+  #chats,#slist,#alist,#projects{padding-bottom:env(safe-area-inset-bottom)}
+  #drive .dlist,#drive .dfiles{padding-bottom:env(safe-area-inset-bottom)}
+
+  /* 44px touch targets */
+  #menu{min-width:44px;min-height:44px;margin:-4px 0 -4px -6px;padding:0 10px 0 8px}
+  #jumpbtn{min-width:44px;min-height:40px}
+  #views .tab{min-height:40px;display:flex;align-items:center;justify-content:center}
+  #search{min-height:44px}
+  #mback{width:44px}
+  #head{padding-left:46px}
+  #head .back{min-width:44px;min-height:44px}
+  #head .hact{min-width:44px;min-height:44px;font-size:18px}
+  #head .seg button{min-height:36px;min-width:36px}
+  #head button:not(.hact):not(.back){min-height:36px}
+  #filebtn,#stkbtn{height:44px;min-width:44px}
+  #input{min-height:44px}
+  #compose button.primary{min-height:44px}
+  #editbar button,#replybar button{min-width:44px;min-height:44px}
+  #ctx .it{min-height:44px}
+  .cv-search .x{min-width:44px;min-height:44px}
+  .cv-search .hit{padding:10px 14px}
+  .cv-anchor.bottom .cv-down{width:44px;height:44px}
+  .rx span{line-height:28px;padding:0 10px}
+  .m .mb{min-height:36px}
+  .nv .gear{min-width:36px;min-height:36px}
+
+  /* Stream: one header line. The controls scroll sideways (newest first); the date is a 📅 button */
+  /* the mask fades both ends: under the ‹ button on the left (controls scroll beneath it) and the cut-off end on the right */
+  #head.shead{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;border-bottom:0;
+    -webkit-mask-image:linear-gradient(90deg,transparent 42px,#000 48px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent 42px,#000 48px,#000 calc(100% - 24px),transparent)}
+  #head.shead+#stream{border-top:1px solid var(--line)}
+  #head.shead::-webkit-scrollbar{display:none}
+  #head.shead>*{flex-shrink:0}
+  #head.shead>span:first-child,#head.shead>.grow{display:none}
+  #head.shead .seg button{padding:5px 9px}
+  #head.shead .slatest{order:1}
+  #head.shead .seg:nth-of-type(2){order:3}
+  #head.shead input[type=date]{order:2}
+  #head.shead::after{content:'';flex:0 0 14px;order:9} /* room past the fade */
+  #head.shead input[type=date]{position:relative;width:44px;min-width:44px;max-width:44px;height:36px;padding:0;color:transparent;cursor:pointer;
+    background:var(--btn) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%238a93a6' stroke-width='2' stroke-linecap='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4'/%3E%3C/svg%3E") center/18px no-repeat;
+    -webkit-appearance:none;appearance:none}
+  #head.shead input[type=date]::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:auto;height:auto;opacity:0;cursor:pointer}
+  #head.shead input[type=date]::-webkit-date-and-time-value{opacity:0}
+  #head.shead input[type=date]:focus{border-color:var(--accent)}
+
+  /* Drive: crumbs on one line (ellipsis), search collapses to a 🔍 until used, compact buttons */
+  #drive #head .crumbs{flex-wrap:nowrap;white-space:nowrap;flex:1 1 auto;min-width:0}
+  #drive #head .crumbs>span:last-child{overflow:hidden;text-overflow:ellipsis;min-width:0}
+  #drive #head .grow{display:none}
+  #drive #head button{white-space:nowrap;padding:5px 8px;min-height:40px}
+  #drive #head form{flex-shrink:0}
+  #drive .dsearch{width:min(46vw,180px);min-height:40px;transition:width .15s}
+  #drive .dsearch:placeholder-shown:not(:focus){width:44px;padding:0;cursor:pointer;
+    background:var(--input) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%238a93a6' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E") center/18px no-repeat}
+  #drive .dsearch:placeholder-shown:not(:focus)::placeholder{color:transparent}
+  #drive .dsearch:placeholder-shown:not(:focus)::-webkit-search-cancel-button{display:none}
+  #drive .dtabs .tab{min-height:36px;display:flex;align-items:center}
+  #drive .da a{min-width:40px;min-height:40px;display:inline-flex;align-items:center;justify-content:center}
+
+  /* Agents: two rows on phones, so the ↑ / ↓ keys fit (README documents them): keys on top, the line below */
+  .hd-input{flex-wrap:wrap;row-gap:6px}
+  .hd-input .hd-arrow{display:inline-block}
+  .hd-input button,.hd-input select{min-height:40px}
+  .hd-input .hd-qk{flex:1 1 0;min-width:34px;padding:6px 2px;font-size:14px}
+  .hd-input .hd-mic{min-width:44px}
+  .hd-input input{order:10;flex:1 1 60%;min-height:44px}
+  .hd-input button[type=submit]{order:11;min-width:48px;min-height:44px}
+}

@@ -1,0 +1,129 @@
+/* Meds (Meds.tsx). .meds / .meds-header / .meds-content / .meds-card / .meds-error and .dict-* are shared with Dictations.tsx. */
+.meds{flex:1;display:flex;flex-direction:column;min-height:0}
+.meds-header{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:6px 16px;border-bottom:1px solid var(--line);background:var(--panel)}
+.meds-header h1{margin:0;font-size:16px}
+.meds-content{overflow-y:auto;overscroll-behavior-y:contain;display:grid;align-content:start;gap:12px;width:100%;max-width:840px;margin:0 auto;padding:16px 16px max(16px,env(safe-area-inset-bottom))}
+.meds-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.meds-card{min-width:0;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.meds-card h2{margin:0 0 8px;font-size:14px}
+.meds-card p{margin:5px 0 0;color:var(--text2);overflow-wrap:anywhere}
+.meds-card .meds-value{font-size:22px;font-weight:650;color:var(--text);font-variant-numeric:tabular-nums}
+.meds-card a{color:var(--link)}
+.meds button:disabled{opacity:.55;cursor:default}
+.meds .meds-error{margin:0;color:var(--danger)}
+.meds-card .meds-error{margin-top:8px}
+@media (max-width:760px){
+  .meds-header{min-height:calc(52px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 12px 0 46px}
+  .meds-content{padding-inline:12px}
+  .meds:not(.meds-page) button,.meds:not(.meds-page) input{min-height:44px}
+}
+
+/* ---- the Meds page ---- */
+.meds-page .meds-content{max-width:760px;padding-top:20px;gap:14px}
+.meds-page .meds-card{padding:16px 18px}
+.meds-refresh{font-size:18px}
+.meds-refresh.spin{animation:meds-spin .9s linear infinite}
+@keyframes meds-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.meds-refresh.spin{animation:none}}
+
+.meds-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 14px;border:1px solid var(--toast-line);background:var(--toast-bg);border-radius:10px;color:var(--text)}
+.meds-banner button{flex-shrink:0}
+
+/* last dose + level */
+.meds-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,280px);gap:4px 24px;align-items:center}
+.meds-hero-main{min-width:0}
+.meds-card .meds-eyebrow{margin:0 0 4px;font-size:12px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:var(--muted)}
+.meds-card .meds-big{margin:0;font-size:15px;color:var(--muted);line-height:1.15}
+.meds-big span{font-size:34px;font-weight:650;letter-spacing:-.01em;color:var(--text);font-variant-numeric:tabular-nums;margin-right:2px}
+.meds-card .meds-sub{margin-top:6px;color:var(--text2)}
+.meds-level{margin:0;min-width:0}
+.meds-curve-plot{position:relative;height:58px}
+.meds-curve{display:block;width:100%;height:100%;overflow:visible}
+.meds-curve-dot{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--panel)}
+.meds-curve-ticks{position:relative;height:16px;margin-top:3px}
+.meds-curve-ticks span{position:absolute;top:0;transform:translateX(-50%);font-size:10px;line-height:16px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.meds-curve-ticks span.first{transform:none}
+.meds-curve-axis{stroke:var(--line);stroke-width:1;vector-effect:non-scaling-stroke}
+.meds-curve-half{stroke:var(--line);stroke-width:1;stroke-dasharray:2 3;vector-effect:non-scaling-stroke}
+.meds-curve-fill{fill:color-mix(in srgb,var(--accent) 16%,transparent)}
+.meds-curve-past{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.meds-curve-future{fill:none;stroke:var(--faint);stroke-width:1.5;stroke-dasharray:3 3;vector-effect:non-scaling-stroke}
+.meds-level figcaption{margin-top:4px;font-size:12px;color:var(--muted)}
+.meds-level figcaption strong{color:var(--text);font-weight:600;font-variant-numeric:tabular-nums}
+.meds-about{grid-column:1/-1;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.meds-about summary{cursor:pointer;color:var(--muted);font-size:13px;width:max-content;max-width:100%;border-radius:6px}
+.meds-about summary:hover{color:var(--text)}
+.meds-about p{font-size:13px;line-height:1.45}
+
+/* log form */
+.meds-quick{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.meds-chip{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:4px 12px;border-radius:999px;font-size:13px;color:var(--text2);background:var(--bg)}
+.meds-chip[aria-pressed=true]{border-color:var(--accent);color:var(--text);background:color-mix(in srgb,var(--accent) 14%,var(--bg))}
+.meds-form{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto auto;align-items:end;gap:10px 12px;margin:0;padding:0;border:0;min-width:0}
+.meds-field{display:flex;flex-direction:column;gap:5px;min-width:0;font-size:13px;color:var(--text2)}
+.meds-field input{width:100%;min-width:0;height:36px}
+.meds-opt{color:var(--muted);font-weight:400}
+.meds-seg{display:inline-flex;padding:2px;gap:2px;border:1px solid var(--line);border-radius:9px;background:var(--bg);height:36px}
+.meds-seg button{border:0;background:none;padding:0 12px;border-radius:7px;color:var(--muted);white-space:nowrap}
+.meds-seg button:hover{color:var(--text);background:var(--hover)}
+.meds-seg button[aria-pressed=true]{background:var(--btn);color:var(--text);box-shadow:0 1px 2px #0002}
+.meds-when{grid-column:1/3;grid-row:2}
+.meds-submit{height:36px;padding:0 18px;font-weight:600;white-space:nowrap}
+.meds-form .meds-submit{grid-column:4;grid-row:1}
+
+/* history */
+.meds-history-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px}
+.meds-history-heading h2{margin:0;display:flex;align-items:center;gap:8px}
+.meds-count{font-size:12px;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
+.meds-link{border:0;background:none;padding:4px 8px;margin-right:-8px;color:var(--link)}
+.meds-link:hover{background:var(--hover)}
+.meds-card .meds-empty{color:var(--muted)}
+.meds-day h3{margin:14px 0 2px;font-size:12px;font-weight:600;color:var(--muted)}
+.meds-history{margin:0;padding:0;list-style:none}
+.meds-history li{display:flex;align-items:center;gap:12px;min-height:40px;padding:6px 0;border-top:1px solid var(--line)}
+.meds-day h3+.meds-history li:first-child{border-top:0}
+.meds-history time{flex:0 0 76px;color:var(--text2);font-variant-numeric:tabular-nums}
+.meds-h-what{flex:1;min-width:0;overflow-wrap:anywhere}
+.meds-h-what strong{font-weight:600}
+.meds-h-amt{margin-left:8px;color:var(--text2)}
+.meds-h-gap{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.meds-remove{padding:3px 10px;font-size:13px;color:var(--danger);background:none}
+.meds-remove:hover{background:color-mix(in srgb,var(--danger) 12%,transparent)}
+.meds-more{margin-top:10px;width:100%;background:none;color:var(--link)}
+
+/* loading skeletons */
+.meds-skel{height:14px;width:60%;border-radius:6px;margin-top:8px;background:linear-gradient(90deg,var(--hover),var(--btn),var(--hover));background-size:200% 100%;animation:meds-shimmer 1.4s ease-in-out infinite}
+.meds-skel-big{height:34px;width:45%;margin-top:4px}
+.meds-skel-list .meds-skel{height:20px;width:100%;margin-top:12px}
+@keyframes meds-shimmer{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.meds-skel{animation:none}}
+
+@media (max-width:760px){
+  .meds-page .meds-content{padding-top:12px;gap:12px}
+  .meds-page .meds-card{padding:14px}
+  .meds-hero{grid-template-columns:minmax(0,1fr)}
+  .meds-level{margin-top:10px}
+  .meds-form{grid-template-columns:minmax(0,1fr)}
+  .meds-form .meds-submit,.meds-when{grid-column:auto;grid-row:auto}
+  .meds-field input,.meds-seg,.meds-submit{height:44px}
+  .meds-seg{display:flex}.meds-seg button{flex:1}
+  .meds-chip{min-height:36px}
+  .meds-history li{min-height:48px;flex-wrap:wrap;gap:4px 12px}
+  .meds-history time{flex-basis:68px}
+  .meds-history li .meds-remove{min-height:36px}
+  .meds-header button{min-height:40px}
+  /* Nothing to show in the hero yet: the form comes first. */
+  .meds-hero.is-empty{order:1}
+  .meds-hero.is-empty~.meds-card:last-child{order:2}
+}
+
+/* Dictations.tsx */
+.meds-card details{margin-top:12px}
+.meds-card summary{cursor:pointer;color:var(--text2)}
+.dict-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dict-head time{color:var(--muted);font-size:13px}
+.dict-src{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:0 6px}
+.dict-sp{flex:1}
+.dict-del{opacity:.6}
+.meds-card .dict-text{margin-top:8px;color:var(--text);white-space:pre-wrap;user-select:text;-webkit-user-select:text;line-height:1.45}
+.dict-more{margin-top:6px;background:none;border:0;padding:0;color:var(--link);cursor:pointer}

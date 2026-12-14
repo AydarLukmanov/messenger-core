@@ -1,0 +1,27 @@
+/* Connection and offline resilience: the server-link banner (ConnBanner.tsx), per-account sync status
+   (AcctStatus.tsx) */
+#connbar{position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:45;display:flex;align-items:center;gap:10px;
+  max-width:min(92vw,640px);padding:6px 8px 6px 14px;border-radius:10px;font-size:13px;box-shadow:0 4px 18px rgba(0,0,0,.35);
+  background:var(--toast-bg,var(--panel));border:1px solid var(--toast-line,var(--line))}
+#connbar.down{border-color:color-mix(in srgb,#e5534b 60%,transparent)}
+#connbar.off{border-color:color-mix(in srgb,#e8b339 60%,transparent)}
+#connbar.ok{border-color:color-mix(in srgb,#3ccf6e 60%,transparent);padding-right:14px}
+#connbar button{padding:3px 10px;font-size:12px;flex-shrink:0}
+@media (max-width:760px){#connbar{top:calc(6px + env(safe-area-inset-top));font-size:12px}}
+
+.cn-acct{display:flex;align-items:center;gap:8px;padding:6px 16px;font-size:12px;border-bottom:1px solid var(--line);flex-shrink:0;
+  background:color-mix(in srgb,#e8b339 10%,var(--bg))}
+.cn-acct.down,.cn-acct.login{background:color-mix(in srgb,#e5534b 10%,var(--bg))}
+.cn-acct.sync{background:color-mix(in srgb,var(--accent) 8%,var(--bg))}
+.cn-txt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cn-sub{color:var(--muted)}
+.cn-btn{padding:2px 10px;font-size:12px;flex-shrink:0}
+.cn-strip{display:flex;flex-direction:column;border-bottom:1px solid var(--line)}
+.cn-row{display:flex;align-items:center;gap:8px;padding:5px 12px;font-size:12px}
+.cn-row.down,.cn-row.login{background:color-mix(in srgb,#e5534b 8%,transparent)}
+.cn-row.connecting{background:color-mix(in srgb,#e8b339 8%,transparent)}
+.cn-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;background:#e5534b}
+.cn-row.login .cn-dot,.cn-acct.login .cn-dot{background:#e8b339}
+.cn-spin{width:10px;height:10px;flex-shrink:0;border-radius:50%;border:2px solid var(--muted);border-top-color:transparent;animation:cn-spin 1s linear infinite}
+@keyframes cn-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.cn-spin{animation:none;border-top-color:var(--muted);opacity:.6}}

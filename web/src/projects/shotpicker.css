@@ -1,0 +1,21 @@
+/* Screenshot attachment strip & button (ScreenshotPicker.tsx), shared by Projects and Agents */
+.pj-attach{border-color:transparent;background:none;font-size:18px;padding:4px 8px!important;line-height:1;flex-shrink:0}
+.pj-attach:hover{background:var(--btn)}
+.pj-shots{display:flex;flex-direction:column;gap:4px}
+.pj-shot-list{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.pj-shot{position:relative;flex-shrink:0;border:1px solid var(--line);border-radius:8px;background:var(--bg);overflow:hidden}
+.pj-shot img{display:block;height:72px;width:auto;max-width:150px;object-fit:cover;cursor:zoom-in}
+.pj-shot-x{position:absolute;top:3px;right:3px;padding:0!important;width:20px;height:20px;border-radius:50%;font-size:11px;line-height:18px;background:#000a;color:#fff;border:0;cursor:pointer}
+.pj-shot-x:hover{background:#000d}
+.pj-shot-foot{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.pj-shot-clear{padding:1px 8px;font-size:12px;margin-left:auto}
+.pt-livesend-wrap{border-top:1px solid var(--line);display:flex;flex-direction:column}
+.pt-livesend-wrap.drag{background:color-mix(in srgb,var(--accent) 8%,var(--bg))}
+.pt-livesend-wrap .pj-shots{padding:6px 8px 0}
+.pt-livesend-wrap .pt-livesend{border-top:0}
+.hd-shots{padding:6px 10px 4px;border-top:1px solid var(--line);background:var(--panel)}
+.hd-input.drag{background:color-mix(in srgb,var(--accent) 8%,var(--panel))}
+.hd-input .pj-attach{font-size:17px;padding:4px 6px!important}
+@media (max-width:760px){
+  .hd-input .pj-attach{order:10;min-height:44px}
+}
